@@ -1,4 +1,5 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { listen } from "@tauri-apps/api/event";
 import * as tasksApi from "@/lib/api/tasks";
 import * as stepsApi from "@/lib/api/steps";
 import * as projectsApi from "@/lib/api/projects";
@@ -85,5 +86,12 @@ export function useOpenProjectMutation() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["projects"] });
     },
+  });
+}
+
+export function setupRealtimeInvalidation(queryClient: QueryClient) {
+  listen("step:status", () => {
+    queryClient.invalidateQueries({ queryKey: ["steps"] });
+    queryClient.invalidateQueries({ queryKey: ["tasks"] });
   });
 }

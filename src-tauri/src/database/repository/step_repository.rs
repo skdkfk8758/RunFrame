@@ -87,6 +87,19 @@ pub fn update_step_status(
     Ok(())
 }
 
+pub fn update_step_result(
+    conn: &Connection,
+    step_id: &str,
+    outputs: Option<&str>,
+    logs: Option<&str>,
+) -> Result<(), AppError> {
+    conn.execute(
+        "UPDATE steps SET outputs = ?1, logs = ?2 WHERE step_id = ?3",
+        params![outputs, logs, step_id],
+    )?;
+    Ok(())
+}
+
 fn step_type_to_str(t: &StepType) -> &'static str {
     match t {
         StepType::Inspect => "inspect",

@@ -20,6 +20,8 @@ pub fn run() {
             let database =
                 database::Database::new(db_path).expect("failed to initialize database");
             app.manage(database);
+            app.manage(services::process_manager::new_running_processes());
+            app.manage(services::process_manager::new_pending_approvals());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

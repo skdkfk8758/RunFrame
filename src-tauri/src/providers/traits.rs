@@ -1,7 +1,8 @@
-use crate::models::step::Step;
+use serde::Serialize;
 
-pub trait ProviderTrait: Send + Sync {
-    fn name(&self) -> &str;
-    fn execute_step(&self, step: &Step) -> Result<String, String>;
-    fn is_available(&self) -> bool;
+#[derive(Debug, Clone, Serialize)]
+pub struct StepResult {
+    pub stdout: String,
+    pub stderr: String,
+    pub exit_code: i32,
 }

@@ -11,7 +11,7 @@ pub enum StepType {
     Notes,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum StepStatus {
     Pending,
     Running,

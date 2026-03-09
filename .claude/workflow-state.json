@@ -1,44 +1,55 @@
 {
   "workflow": "feature-dev",
-  "name": "project-ui-wiring",
+  "name": "provider-engine",
   "currentStep": 10,
-  "startedAt": "2026-03-09T10:00:00Z",
+  "startedAt": "2026-03-09T14:00:00Z",
   "steps": {
     "design": {
       "status": "completed",
-      "output": "docs/plans/2026-03-09-project-ui-wiring-design.md",
-      "summary": "기존 stub 컴포넌트 + hooks/mutations 연결. tauri-plugin-dialog 추가, 컴포넌트 4개 수정, 신규 파일 없음",
-      "decisions": ["tauri-plugin-dialog으로 디렉토리 선택", "currentProjectId를 Zustand에 추가", "useOpenProjectWithDialog 편의 훅"],
+      "output": "docs/plans/2026-03-09-provider-engine-design.md",
+      "summary": "A+C 하이브리드 채택",
+      "decisions": ["A+C 하이브리드", "이중 이벤트 채널", "managed state 프로세스 관리", "Notify 기반 승인"],
       "issues": [],
-      "userFeedback": "승인"
+      "userFeedback": "승인",
+      "gateLevel": "approval"
     },
-    "tech-research": {
-      "status": "skipped",
-      "summary": "리서치 마커 없음"
-    },
+    "tech-research": { "status": "skipped", "summary": "리서치 마커 없음" },
     "planning": {
       "status": "completed",
-      "output": ["docs/plans/2026-03-09-project-ui-wiring-plan.md", "docs/plans/2026-03-09-project-ui-wiring-context.md"],
-      "summary": "3 Phase, 8 Task. 수정 대상 8개 파일, 신규 파일 없음",
-      "decisions": [],
+      "output": ["docs/plans/2026-03-09-provider-engine-plan.md", "docs/plans/2026-03-09-provider-engine-context.md"],
+      "summary": "5 Phase, 23개 Task. APPROVED",
+      "decisions": ["ProviderKind enum dispatch", "RunningProcesses 2-level HashMap", "AppError 확장"],
       "issues": [],
       "userFeedback": null
     },
     "task-breakdown": {
       "status": "completed",
-      "output": "docs/plans/2026-03-09-project-ui-wiring-tasks.md",
-      "summary": "8개 Task, 3개 Batch",
+      "output": "docs/plans/2026-03-09-provider-engine-tasks.md",
+      "summary": "23개 Task, 8개 Batch",
+      "decisions": [],
+      "issues": [],
+      "userFeedback": "auto-proceed",
+      "gateLevel": "checkpoint"
+    },
+    "implementation": {
+      "status": "completed",
+      "summary": "23개 Task 전부 완료. cargo check + npm build + 11 tests 통과",
       "decisions": [],
       "issues": [],
       "userFeedback": null
     },
-    "implementation": {
+    "review": {
       "status": "completed",
-      "summary": "8개 Task 완료. tauri-plugin-dialog 설치, uiStore 확장, 컴포넌트 4개 연결 (TopBar, Sidebar, MainPanel, TaskCreateDialog). cargo check + npm run build 통과",
-      "decisions": [],
-      "issues": [],
-      "userFeedback": null
-    }
+      "output": "docs/plans/2026-03-09-provider-engine-review.md",
+      "summary": "Blocking 2건(status casing, MutexGuard across async) 수정 완료. Advisory 8건 기록",
+      "decisions": ["이벤트 status는 lowercase 통일", "conn guard를 block scope로 제한"],
+      "issues": ["Advisory: provider 코드 중복", "Advisory: spawn_blocking 미적용", "Advisory: 프로세스 그룹 kill"],
+      "userFeedback": null,
+      "finalVerdict": "PASS_WITH_NOTES"
+    },
+    "code-optimization": { "status": "skipped", "summary": "review 결과 blocking 수정 후 진행, 추가 최적화 불필요" },
+    "metric-design": { "status": "skipped", "summary": "optional, MVP 단계에서 불필요" },
+    "documentation": { "status": "skipped", "summary": "optional, 별도 문서화 불필요" }
   },
   "history": [
     {
@@ -47,14 +58,17 @@
       "startedAt": "2026-03-09T06:54:00Z",
       "completedAt": "2026-03-09T09:50:00Z",
       "status": "completed",
-      "summary": "39개 Task 전체 구현 완료. Rust 32파일 + React 31파일. cargo check + npm run build 통과",
-      "planDocs": [
-        "docs/plans/2026-03-09-mvp-scaffolding-design.md",
-        "docs/plans/2026-03-09-mvp-scaffolding-plan.md",
-        "docs/plans/2026-03-09-mvp-scaffolding-context.md",
-        "docs/plans/2026-03-09-mvp-scaffolding-tasks.md",
-        "docs/plans/2026-03-09-mvp-scaffolding-review.md"
-      ]
+      "summary": "39개 Task 전체 구현 완료",
+      "planDocs": ["docs/plans/2026-03-09-mvp-scaffolding-design.md", "docs/plans/2026-03-09-mvp-scaffolding-plan.md", "docs/plans/2026-03-09-mvp-scaffolding-context.md", "docs/plans/2026-03-09-mvp-scaffolding-tasks.md", "docs/plans/2026-03-09-mvp-scaffolding-review.md"]
+    },
+    {
+      "workflow": "feature-dev",
+      "name": "project-ui-wiring",
+      "startedAt": "2026-03-09T10:00:00Z",
+      "completedAt": "2026-03-09T13:50:00Z",
+      "status": "completed",
+      "summary": "8개 Task 완료. UI 연결 + 다크 테마",
+      "planDocs": ["docs/plans/2026-03-09-project-ui-wiring-design.md", "docs/plans/2026-03-09-project-ui-wiring-plan.md", "docs/plans/2026-03-09-project-ui-wiring-context.md", "docs/plans/2026-03-09-project-ui-wiring-tasks.md"]
     }
   ]
 }

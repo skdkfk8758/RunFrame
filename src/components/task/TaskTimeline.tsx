@@ -4,9 +4,10 @@ import { useUIStore } from "@/lib/store/uiStore";
 
 interface TaskTimelineProps {
   tasks: Task[];
+  selectedTaskId?: string | null;
 }
 
-export function TaskTimeline({ tasks }: TaskTimelineProps) {
+export function TaskTimeline({ tasks, selectedTaskId }: TaskTimelineProps) {
   const setSelectedTaskId = useUIStore((s) => s.setSelectedTaskId);
 
   if (tasks.length === 0) {
@@ -23,6 +24,7 @@ export function TaskTimeline({ tasks }: TaskTimelineProps) {
         <TaskCard
           key={task.task_id}
           task={task}
+          selected={task.task_id === selectedTaskId}
           onClick={() => setSelectedTaskId(task.task_id)}
         />
       ))}

@@ -25,7 +25,7 @@ export const useUIStore = create<UIState>((set) => ({
   sidebarOpen: true,
   activePanel: "main",
   setCurrentProjectId: (id) => set({ currentProjectId: id }),
-  setSelectedTaskId: (id) => set({ selectedTaskId: id }),
+  setSelectedTaskId: (id) => set({ selectedTaskId: id, selectedStepId: null }),
   setSelectedStepId: (id) => set({ selectedStepId: id }),
   toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
   setActivePanel: (panel) => set({ activePanel: panel }),

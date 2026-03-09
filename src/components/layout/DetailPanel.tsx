@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTauriEvent } from "@/hooks/useTauriEvent";
 import { useUIStore } from "@/lib/store/uiStore";
 import { useStep, useApproveStep, useRejectStep } from "@/hooks/useStep";
+import { useTask } from "@/hooks/useTask";
 import { StatusBadge } from "@/components/common/StatusBadge";
 
 interface StepStatusPayload {
@@ -15,6 +16,7 @@ interface StepStatusPayload {
 
 export function DetailPanel() {
   const selectedStepId = useUIStore((s) => s.selectedStepId);
+  const selectedTaskId = useUIStore((s) => s.selectedTaskId);
   const queryClient = useQueryClient();
 
   const handleStatusChange = useCallback(() => {
@@ -24,17 +26,21 @@ export function DetailPanel() {
 
   useTauriEvent<StepStatusPayload>("step:status", handleStatusChange);
 
-  if (!selectedStepId) {
-    return (
-      <div className="w-80 border-l border-border p-4 overflow-auto bg-card">
-        <p className="text-muted-foreground text-sm">
-          Select a step to view details
-        </p>
-      </div>
-    );
+  if (selectedStepId) {
+    return <StepDetailView stepId={selectedStepId} />;
   }
 
-  return <StepDetailView stepId={selectedStepId} />;
+  if (selectedTaskId) {
+    return <TaskDetailView taskId={selectedTaskId} />;
+  }
+
+  return (
+    <div className="w-80 border-l border-border p-4 overflow-auto bg-card">
+      <p className="text-muted-foreground text-sm">
+        Select a task to view details
+      </p>
+    </div>
+  );
 }
 
 function StepDetailView({ stepId }: { stepId: string }) {
@@ -125,6 +131,61 @@ function StepDetailView({ stepId }: { stepId: string }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function TaskDetailView({ taskId }: { taskId: string }) {
+  const { data: task, isLoading } = useTask(taskId);
+
+  if (isLoading) {
+    return (
+      <div className="w-80 border-l border-border p-4 overflow-auto bg-card">
+        <p className="text-muted-foreground text-sm">Loading...</p>
+      </div>
+    );
+  }
+
+  if (!task) {
+    return (
+      <div className="w-80 border-l border-border p-4 overflow-auto bg-card">
+        <p className="text-muted-foreground text-sm">Task not found</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-80 border-l border-border p-4 overflow-auto bg-card space-y-4">
+      <div>
+        <h3 className="text-sm font-medium text-foreground">{task.title}</h3>
+        <div className="mt-1">
+          <StatusBadge status={task.status} />
+        </div>
+      </div>
+
+      {task.objective && (
+        <div>
+          <h4 className="text-xs font-medium text-muted-foreground mb-1">Objective</h4>
+          <p className="text-xs text-foreground">{task.objective}</p>
+        </div>
+      )}
+
+      <div>
+        <h4 className="text-xs font-medium text-muted-foreground mb-1">Policy</h4>
+        <p className="text-xs text-foreground">{task.selected_policy}</p>
+      </div>
+
+      {task.provider_binding && (
+        <div>
+          <h4 className="text-xs font-medium text-muted-foreground mb-1">Provider</h4>
+          <p className="text-xs text-foreground">{task.provider_binding}</p>
+        </div>
+      )}
+
+      <div className="text-xs text-muted-foreground space-y-1">
+        <div>Created: {task.created_at}</div>
+        <div>Updated: {task.updated_at}</div>
+      </div>
     </div>
   );
 }

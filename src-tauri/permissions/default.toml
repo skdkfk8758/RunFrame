@@ -1,0 +1,106 @@
+[[permission]]
+identifier = "allow-create-task"
+description = "Enables the create_task command"
+commands.allow = ["create_task"]
+
+[[permission]]
+identifier = "allow-list-tasks"
+description = "Enables the list_tasks command"
+commands.allow = ["list_tasks"]
+
+[[permission]]
+identifier = "allow-get-task"
+description = "Enables the get_task command"
+commands.allow = ["get_task"]
+
+[[permission]]
+identifier = "allow-run-task"
+description = "Enables the run_task command"
+commands.allow = ["run_task"]
+
+[[permission]]
+identifier = "allow-cancel-task"
+description = "Enables the cancel_task command"
+commands.allow = ["cancel_task"]
+
+[[permission]]
+identifier = "allow-list-steps"
+description = "Enables the list_steps command"
+commands.allow = ["list_steps"]
+
+[[permission]]
+identifier = "allow-get-step"
+description = "Enables the get_step command"
+commands.allow = ["get_step"]
+
+[[permission]]
+identifier = "allow-approve-step"
+description = "Enables the approve_step command"
+commands.allow = ["approve_step"]
+
+[[permission]]
+identifier = "allow-reject-step"
+description = "Enables the reject_step command"
+commands.allow = ["reject_step"]
+
+[[permission]]
+identifier = "allow-retry-step"
+description = "Enables the retry_step command"
+commands.allow = ["retry_step"]
+
+[[permission]]
+identifier = "allow-list-policies"
+description = "Enables the list_policies command"
+commands.allow = ["list_policies"]
+
+[[permission]]
+identifier = "allow-get-policy"
+description = "Enables the get_policy command"
+commands.allow = ["get_policy"]
+
+[[permission]]
+identifier = "allow-list-providers"
+description = "Enables the list_providers command"
+commands.allow = ["list_providers"]
+
+[[permission]]
+identifier = "allow-get-provider-status"
+description = "Enables the get_provider_status command"
+commands.allow = ["get_provider_status"]
+
+[[permission]]
+identifier = "allow-open-project"
+description = "Enables the open_project command"
+commands.allow = ["open_project"]
+
+[[permission]]
+identifier = "allow-list-recent-projects"
+description = "Enables the list_recent_projects command"
+commands.allow = ["list_recent_projects"]
+
+[[permission]]
+identifier = "allow-greet"
+description = "Enables the greet command"
+commands.allow = ["greet"]
+
+[default]
+description = "Default permissions for all custom app commands"
+permissions = [
+    "allow-create-task",
+    "allow-list-tasks",
+    "allow-get-task",
+    "allow-run-task",
+    "allow-cancel-task",
+    "allow-list-steps",
+    "allow-get-step",
+    "allow-approve-step",
+    "allow-reject-step",
+    "allow-retry-step",
+    "allow-list-policies",
+    "allow-get-policy",
+    "allow-list-providers",
+    "allow-get-provider-status",
+    "allow-open-project",
+    "allow-list-recent-projects",
+    "allow-greet",
+]

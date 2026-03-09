@@ -6,7 +6,7 @@ import { TerminalPanel } from "@/components/layout/TerminalPanel";
 
 function App() {
   return (
-    <div className="h-screen flex flex-col dark">
+    <div className="h-screen flex flex-col">
       <TopBar />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />

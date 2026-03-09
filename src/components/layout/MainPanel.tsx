@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { useUIStore } from "@/lib/store/uiStore";
 import { useOpenProjectWithDialog } from "@/hooks/useProject";
-import { useTaskList, useCreateTask } from "@/hooks/useTask";
+import { useTaskList, useCreateTask, useRunTask, useCancelTask } from "@/hooks/useTask";
+import { useStepList } from "@/hooks/useStep";
 import { TaskTimeline } from "@/components/task/TaskTimeline";
 import { TaskCreateDialog } from "@/components/task/TaskCreateDialog";
+import { StepList } from "@/components/step/StepList";
+import type { Task } from "@/types/task";
 
 export function MainPanel() {
   const currentProjectId = useUIStore((s) => s.currentProjectId);
@@ -49,6 +52,9 @@ function ProjectTaskView({
   createTask: ReturnType<typeof useCreateTask>;
 }) {
   const { data: tasks, isLoading } = useTaskList(projectId);
+  const selectedTaskId = useUIStore((s) => s.selectedTaskId);
+  const setSelectedStepId = useUIStore((s) => s.setSelectedStepId);
+  const selectedTask = tasks?.find((t) => t.task_id === selectedTaskId) ?? null;
 
   const handleCreate = (data: {
     title: string;
@@ -78,7 +84,11 @@ function ProjectTaskView({
       {isLoading ? (
         <p className="text-xs text-muted-foreground">Loading tasks...</p>
       ) : (
-        <TaskTimeline tasks={tasks ?? []} />
+        <TaskTimeline tasks={tasks ?? []} selectedTaskId={selectedTaskId} />
+      )}
+
+      {selectedTask && (
+        <SelectedTaskActions task={selectedTask} onStepSelect={setSelectedStepId} />
       )}
 
       <TaskCreateDialog
@@ -87,5 +97,55 @@ function ProjectTaskView({
         onCreate={handleCreate}
       />
     </>
+  );
+}
+
+function SelectedTaskActions({
+  task,
+  onStepSelect,
+}: {
+  task: Task;
+  onStepSelect: (id: string) => void;
+}) {
+  const runTask = useRunTask();
+  const cancelTask = useCancelTask();
+  const { data: steps, isLoading } = useStepList(task.task_id);
+
+  const canRun = task.status === "Draft";
+  const canCancel =
+    task.status === "Queued" ||
+    task.status === "Running" ||
+    task.status === "Blocked";
+
+  return (
+    <div className="mt-4 space-y-3">
+      <div className="flex gap-2">
+        <button
+          onClick={() => runTask.mutate(task.task_id)}
+          disabled={!canRun || runTask.isPending}
+          className="px-3 py-1.5 text-xs bg-green-700 hover:bg-green-600 text-white rounded disabled:opacity-50"
+        >
+          {runTask.isPending ? "Starting..." : "▶ Run"}
+        </button>
+        <button
+          onClick={() => cancelTask.mutate(task.task_id)}
+          disabled={!canCancel || cancelTask.isPending}
+          className="px-3 py-1.5 text-xs bg-red-700 hover:bg-red-600 text-white rounded disabled:opacity-50"
+        >
+          {cancelTask.isPending ? "Cancelling..." : "■ Cancel"}
+        </button>
+      </div>
+
+      <div>
+        <h3 className="text-xs font-medium text-muted-foreground mb-2">Steps</h3>
+        {isLoading ? (
+          <p className="text-xs text-muted-foreground">Loading steps...</p>
+        ) : (
+          <div className="max-h-64 overflow-auto">
+            <StepList steps={steps ?? []} onSelect={onStepSelect} />
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

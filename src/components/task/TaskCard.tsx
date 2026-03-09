@@ -4,12 +4,13 @@ import { StatusBadge } from "@/components/common/StatusBadge";
 interface TaskCardProps {
   task: Task;
   onClick?: () => void;
+  selected?: boolean;
 }
 
-export function TaskCard({ task, onClick }: TaskCardProps) {
+export function TaskCard({ task, onClick, selected }: TaskCardProps) {
   return (
     <div
-      className="p-3 border border-border rounded cursor-pointer hover:bg-accent"
+      className={`p-3 border border-border rounded cursor-pointer hover:bg-accent ${selected ? "ring-2 ring-ring" : ""}`}
       onClick={onClick}
     >
       <div className="flex justify-between items-center">
